@@ -33,7 +33,7 @@ from xl.nls import gettext as _
 from xlgui.guiutil import GtkTemplate
 
 @GtkTemplate('ui', 'widgets', 'progress.ui')
-class ProgressMonitor(Gtk.Box):
+class ProgressMonitor(Gtk.Grid):
     """
         A graphical progress monitor
     """
@@ -41,7 +41,8 @@ class ProgressMonitor(Gtk.Box):
     __gtype_name__ = 'ProgressMonitor'
     
     label,          \
-    progressbar     = GtkTemplate.Child.widgets(2)
+    box,            \
+    progressbar     = GtkTemplate.Child.widgets(3)
     
     def __init__(self, manager, thread, description, image=None):
         """
@@ -62,7 +63,7 @@ class ProgressMonitor(Gtk.Box):
         self._progress_updated = False
 
         if image is not None:
-            self.pack_start(image, False, True, 0)
+            self.box.pack_start(image, False, True, 0)
             
         self.label.set_text(description)
         
